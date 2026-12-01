@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SPM Grammar Quest: Personal Relationships</title>
+  <style>
+    :root {
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --warning: #d97706;
+      --bg: #f3f4f6;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 16px;
+    }
+
+    .container {
+      background: var(--card);
+      width: 100%;
+      max-width: 680px;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+      padding: 32px;
+    }
+
+    h1, h2 {
+      margin-top: 0;
+      text-align: center;
+      color: var(--primary);
+    }
+
+    .subtitle {
+      text-align: center;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Login Screen */
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-width: 400px;
+      margin: 0 auto;
+    }
+
+    input[type="text"] {
+      padding: 14px;
+      font-size: 16px;
+      border: 2px solid #d1d5db;
+      border-radius: 10px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input[type="text"]:focus {
+      border-color: var(--primary);
+    }
+
+    button {
+      padding: 14px 20px;
+      font-size: 16px;
+      font-weight: 600;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 0.1s, background-color 0.2s;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: white;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--primary-hover);
+    }
+
+    /* Quiz Header */
+    .quiz-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .badge {
+      background: #e0e7ff;
+      color: var(--primary);
+      padding: 6px 12px;
+      border-radius: 20px;
+    }
+
+    .attempts-badge {
+      background: #fef3c7;
+      color: var(--warning);
+      padding: 6px 12px;
+      border-radius: 20px;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: #e5e7eb;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    /* Question Box */
+    .statement-box {
+      background: #f9fafb;
+      border-left: 5px solid var(--primary);
+      padding: 20px;
+      border-radius: 8px;
+      font-size: 19px;
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+
+    .statement-box em {
+      font-style: italic;
+      font-weight: 700;
+      color: var(--primary);
+      text-decoration: underline;
+    }
+
+    /* Answer Buttons */
+    .tf-buttons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .btn-true {
+      background-color: #dcfce7;
+      color: #166534;
+      border: 2px solid #86efac;
+    }
+
+    .btn-true:hover:not(:disabled) {
+      background-color: #bbf7d0;
+    }
+
+    .btn-false {
+      background-color: #fee2e2;
+      color: #991b1b;
+      border: 2px solid #fca5a5;
+    }
+
+    .btn-false:hover:not(:disabled) {
+      background-color: #fecaca;
+    }
+
+    /* Feedback Box */
+    .feedback-box {
+      padding: 16px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    .feedback-correct {
+      background-color: #dcfce7;
+      color: #14532d;
+      border: 1px solid #86efac;
+    }
+
+    .feedback-retry {
+      background-color: #fef3c7;
+      color: #78350f;
+      border: 1px solid #fcd34d;
+    }
+
+    .feedback-wrong {
+      background-color: #fee2e2;
+      color: #7f1d1d;
+      border: 1px solid #fca5a5;
+    }
+
+    .next-container {
+      text-align: right;
+    }
+
+    /* Leaderboard */
+    .score-summary {
+      text-align: center;
+      font-size: 20px;
+      margin-bottom: 24px;
+      padding: 16px;
+      background: #eef2ff;
+      border-radius: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 24px;
+    }
+
+    th, td {
+      padding: 12px;
+      text-align: left;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    th {
+      background-color: #f9fafb;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    tr.highlight-user {
+      background-color: #eef2ff;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- SCREEN 1: LOGIN -->
+    <div id="login-screen">
+      <h1>SPM Grammar Quest</h1>
+      <p class="subtitle">Form 5 English • Topic: Personal Relationships (30 Questions)</p>
+      <div class="input-group">
+        <input type="text" id="username-input" placeholder="Enter your username (e.g., Aiman_5A)" maxlength="20" />
+        <button class="btn-primary" id="start-btn">Start Game</button>
+      </div>
+    </div>
+
+    <!-- SCREEN 2: QUIZ -->
+    <div id="quiz-screen" class="hidden">
+      <div class="quiz-header">
+        <span class="badge" id="question-counter">Question 1 / 30</span>
+        <span class="attempts-badge" id="attempts-counter">Attempts left: 2</span>
+        <span>Score: <strong id="score-display">0</strong></span>
+      </div>
+
+      <div class="progress-bar">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+
+      <div class="statement-box" id="statement-text"></div>
+
+      <div class="tf-buttons">
+        <button class="btn-true" id="btn-true" onclick="handleAnswer(true)">TRUE</button>
+        <button class="btn-false" id="btn-false" onclick="handleAnswer(false)">FALSE</button>
+      </div>
+
+      <div id="feedback-box" class="feedback-box hidden"></div>
+
+      <div class="next-container">
+        <button class="btn-primary hidden" id="next-btn" onclick="nextQuestion()">Next Question →</button>
+      </div>
+    </div>
+
+    <!-- SCREEN 3: RESULTS & LEADERBOARD -->
+    <div id="result-screen" class="hidden">
+      <h2>Quiz Completed!</h2>
+      <div class="score-summary" id="final-summary"></div>
+
+      <h3>Overall Ranking (Leaderboard)</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Rank</th>
+            <th>Username</th>
+            <th>Score</th>
+          </tr>
+        </thead>
+        <tbody id="leaderboard-body"></tbody>
+      </table>
+
+      <div style="text-align: center;">
+        <button class="btn-primary" onclick="restartGame()">Play Again</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const questions = [
+      { statement: "Neither Aiman nor his brothers <em>is</em> attending the family gathering this weekend.", answer: false, explanation: "With 'neither... nor,' the verb agrees with the closest subject. Since 'brothers' is plural, use 'are'." },
+      { statement: "My best friend, <em>who</em> moved to Johor Bahru last year, still calls me every week.", answer: true, explanation: "'Who' is the correct relative pronoun for people acting as the subject." },
+      { statement: "If I <em>knew</em> she was upset, I would have apologized immediately.", answer: false, explanation: "For unreal past situations (Third Conditional), use 'had known' instead of 'knew'." },
+      { statement: "She always listens <em>patiently</em> whenever her younger sister shares a problem.", answer: true, explanation: "The adverb 'patiently' correctly describes the verb 'listens'." },
+      { statement: "Everyone in our class <em>have</em> a different opinion about social media friendships.", answer: false, explanation: "Indefinite pronouns like 'everyone' take a singular verb: 'has'." },
+      { statement: "We <em>have been</em> close friends since we met in Form 1.", answer: true, explanation: "The present perfect tense 'have been' is used with 'since' for actions continuing up to now." },
+      { statement: "Despite <em>she was</em> angry, Mei Ling forgave her cousin after their argument.", answer: false, explanation: "'Despite' is followed by a noun or '-ing' verb, not a full clause. Use 'Despite being angry' or 'Although she was angry'." },
+      { statement: "You <em>should</em> talk to your parents openly if you are feeling stressed about peer pressure.", answer: true, explanation: "The modal verb 'should' is used correctly to give advice." },
+      { statement: "The girl <em>whose</em> parents are doctors often helps us with our Biology homework.", answer: true, explanation: "'Whose' is the correct relative pronoun to show possession." },
+      { statement: "While I <em>walked</em> home from school yesterday, I bumped into my childhood neighbor.", answer: false, explanation: "Use the past continuous 'was walking' for a longer background action interrupted by a shorter past event." },
+      { statement: "Each of the siblings <em>is</em> responsible for helping with household chores.", answer: true, explanation: "'Each' is singular, so it requires the singular verb 'is'." },
+      { statement: "Unless you <em>will apologize</em>, she will not speak to you again.", answer: false, explanation: "In first conditional sentences, use the present simple 'apologize' after 'unless', not 'will'." },
+      { statement: "Daniel enjoys <em>to spend</em> quality time with his grandparents during the school holidays.", answer: false, explanation: "The verb 'enjoy' must be followed by a gerund: 'spending'." },
+      { statement: "My mother reminded me <em>not to forget</em> my grandmother's birthday.", answer: true, explanation: "Reported commands/reminders use 'not + to-infinitive'." },
+      { statement: "Both Siti and her twin sister <em>enjoys</em> baking together on weekends.", answer: false, explanation: "Subjects joined by 'both... and' are plural, so use 'enjoy'." },
+      { statement: "By the time Farah arrived at the cafe, her friends <em>had already ordered</em> their drinks.", answer: true, explanation: "The past perfect 'had ordered' shows an action completed before another past action." },
+      { statement: "He felt <em>guilty</em> after spreading a false rumor about his classmate.", answer: true, explanation: "Linking verbs like 'felt' are followed by an adjective ('guilty'), not an adverb." },
+      { statement: "The advice <em>which</em> my school counselor gave me was very helpful.", answer: true, explanation: "'Which' is used correctly to refer to a thing/concept ('advice')." },
+      { statement: "I wish I <em>can</em> spend more time with my family, but I have to study for SPM.", answer: false, explanation: "Wishes about the present require the past modal 'could' instead of 'can'." },
+      { statement: "Good friends always <em>look out for</em> each other during difficult times.", answer: true, explanation: "The phrasal verb 'look out for' correctly means to take care of or protect someone." },
+      { statement: "She is much <em>more kinder</em> than her older brother.", answer: false, explanation: "Do not use 'more' with an '-er' comparative adjective; simply use 'kinder'." },
+      { statement: "Neither of the two boys <em>want</em> to admit that he made a mistake.", answer: false, explanation: "In formal grammar, 'neither of' takes a singular verb: 'wants'." },
+      { statement: "Our teacher encouraged us <em>to support</em> one another before the examination.", answer: true, explanation: "The verb 'encourage' follows the pattern: encourage + object + to-infinitive." },
+      { statement: "They <em>fell out</em> over a minor misunderstanding, but they made up the next day.", answer: true, explanation: "The phrasal verb 'fell out' correctly means to have an argument and stop being friendly." },
+      { statement: "If I <em>am</em> you, I would explain the truth to your best friend.", answer: false, explanation: "In second conditional advice ('If I were you'), use 'were' instead of 'am'." },
+      { statement: "My father is very proud <em>with</em> my achievements in school.", answer: false, explanation: "The correct dependent preposition after 'proud' is 'of' ('proud of')." },
+      { statement: "Trust is <em>the most important</em> quality in any lasting friendship.", answer: true, explanation: "Superlative form 'the most important' is used correctly for a multi-syllable adjective." },
+      { statement: "We haven't seen each other <em>for</em> the end-of-year holidays last year.", answer: false, explanation: "Use 'since' for a specific point in time, and 'for' for a duration." },
+      { statement: "Making new friends in a new school <em>are</em> sometimes challenging for shy teenagers.", answer: false, explanation: "A gerund phrase ('Making new friends') acts as a singular subject, so use 'is'." },
+      { statement: "Although they have different hobbies, Amir and Ravi <em>get along</em> very well.", answer: true, explanation: "The phrasal verb 'get along' correctly means to have a friendly relationship." }
+    ];
+
+    // Pre-existing users so the leaderboard has competition right away
+    const defaultLeaderboard = [
+      { username: "Nurul_5Sains", score: 28 },
+      { username: "MarcusTan", score: 25 },
+      { username: "Kavitha_09", score: 22 },
+      { username: "Haziq_KL", score: 19 }
+    ];
+
+    let currentUser = "";
+    let currentIndex = 0;
+    let score = 0;
+    let attemptsLeft = 2;
+
+    const loginScreen = document.getElementById("login-screen");
+    const quizScreen = document.getElementById("quiz-screen");
+    const resultScreen = document.getElementById("result-screen");
+
+    document.getElementById("start-btn").addEventListener("click", () => {
+      const input = document.getElementById("username-input").value.trim();
+      if (!input) {
+        alert("Please enter a username first!");
+        return;
+      }
+      currentUser = input;
+      currentIndex = 0;
+      score = 0;
+
+      loginScreen.classList.add("hidden");
+      quizScreen.classList.remove("hidden");
+      loadQuestion();
+    });
+
+    function loadQuestion() {
+      attemptsLeft = 2;
+      const q = questions[currentIndex];
+
+      document.getElementById("question-counter").textContent = `Question ${currentIndex + 1} / ${questions.length}`;
+      document.getElementById("attempts-counter").textContent = `Attempts left: ${attemptsLeft}`;
+      document.getElementById("score-display").textContent = score;
+      document.getElementById("progress-fill").style.width = `${((currentIndex) / questions.length) * 100}%`;
+
+      document.getElementById("statement-text").innerHTML = q.statement;
+
+      const feedbackBox = document.getElementById("feedback-box");
+      feedbackBox.className = "feedback-box hidden";
+      feedbackBox.innerHTML = "";
+
+      document.getElementById("btn-true").disabled = false;
+      document.getElementById("btn-false").disabled = false;
+      document.getElementById("next-btn").classList.add("hidden");
+    }
+
+    function handleAnswer(userChoice) {
+      const q = questions[currentIndex];
+      const feedbackBox = document.getElementById("feedback-box");
+      const btnTrue = document.getElementById("btn-true");
+      const btnFalse = document.getElementById("btn-false");
+
+      if (userChoice === q.answer) {
+        // Correct Answer
+        score++;
+        document.getElementById("score-display").textContent = score;
+        feedbackBox.className = "feedback-box feedback-correct";
+        feedbackBox.innerHTML = `<strong>Correct!</strong> ${q.explanation}`;
+        endQuestionTurn();
+      } else {
+        // Incorrect Answer
+        attemptsLeft--;
+        document.getElementById("attempts-counter").textContent = `Attempts left: ${attemptsLeft}`;
+
+        if (attemptsLeft > 0) {
+          // 1st wrong attempt: lock out the wrong button and let them retry
+          feedbackBox.className = "feedback-box feedback-retry";
+          feedbackBox.innerHTML = `<strong>Incorrect!</strong> You have 1 attempt left. Try the other option!`;
+          if (userChoice === true) btnTrue.disabled = true;
+          if (userChoice === false) btnFalse.disabled = true;
+        } else {
+          // 2nd wrong attempt: reveal explanation and unlock Next
+          feedbackBox.className = "feedback-box feedback-wrong";
+          feedbackBox.innerHTML = `<strong>Incorrect (0 attempts left).</strong> The correct answer is <strong>${q.answer ? "TRUE" : "FALSE"}</strong>.<br>${q.explanation}`;
+          endQuestionTurn();
+        }
+      }
+    }
+
+    function endQuestionTurn() {
+      document.getElementById("btn-true").disabled = true;
+      document.getElementById("btn-false").disabled = true;
+      const nextBtn = document.getElementById("next-btn");
+      nextBtn.textContent = currentIndex === questions.length - 1 ? "Finish & View Ranking →" : "Next Question →";
+      nextBtn.classList.remove("hidden");
+    }
+
+    function nextQuestion() {
+      currentIndex++;
+      if (currentIndex < questions.length) {
+        loadQuestion();
+      } else {
+        showResults();
+      }
+    }
+
+    function showResults() {
+      quizScreen.classList.add("hidden");
+      resultScreen.classList.remove("hidden");
+
+      const percentage = Math.round((score / questions.length) * 100);
+      document.getElementById("final-summary").innerHTML = `
+        Well done, <strong>${escapeHTML(currentUser)}</strong>!<br>
+        You scored <strong>${score} / ${questions.length}</strong> (${percentage}%)
+      `;
+
+      // Retrieve and update leaderboard in localStorage
+      let savedScores = JSON.parse(localStorage.getItem("spmGrammarLeaderboard")) || [...defaultLeaderboard];
+      
+      // Update existing user if new score is higher, or add new user
+      const existingIndex = savedScores.findIndex(u => u.username.toLowerCase() === currentUser.toLowerCase());
+      if (existingIndex !== -1) {
+        if (score > savedScores[existingIndex].score) {
+          savedScores[existingIndex].score = score;
+        }
+      } else {
+        savedScores.push({ username: currentUser, score: score });
+      }
+
+      // Sort highest score first
+      savedScores.sort((a, b) => b.score - a.score);
+      localStorage.setItem("spmGrammarLeaderboard", JSON.stringify(savedScores));
+
+      // Render table
+      const tbody = document.getElementById("leaderboard-body");
+      tbody.innerHTML = "";
+      savedScores.forEach((entry, index) => {
+        const tr = document.createElement("tr");
+        if (entry.username.toLowerCase() === currentUser.toLowerCase()) {
+          tr.classList.add("highlight-user");
+        }
+        tr.innerHTML = `
+          <td>#${index + 1}</td>
+          <td>${escapeHTML(entry.username)}</td>
+          <td>${entry.score} / ${questions.length}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function restartGame() {
+      resultScreen.classList.add("hidden");
+      loginScreen.classList.remove("hidden");
+      document.getElementById("username-input").value = "";
+    }
+
+    function escapeHTML(str) {
+      return str.replace(/[&<>'"]/g, tag => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        "'": '&#39;',
+        '"': '&quot;'
+      }[tag]));
+    }
+  </script>
+</body>
+</html>
